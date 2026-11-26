@@ -21,3 +21,17 @@ Put this folder next to a clone of `linkguardian/` and a Python env in `.venv-lg
 4. Figures: `python make_figures.py` (writes `figures/`)
 
 `compare.py` compares one CorrOpt run with one LG+CorrOpt run; `summarize_sweep.py` calls it for every pair.
+
+## RQ1: how often CorrOpt is blocked (Reports 5-6)
+
+Blocked share of the year at c = 50% across 24-261 pods and MTTF 10,000 / 5,000 hours, 10 traces per setup
+(3 at 261 pods, including the authors' trace).
+
+1. `python rq1_run_all.py --jobs 4` generates traces, runs CorrOpt, parses each log
+   (`rq1_per_pod_blocked.py`) and gzips it. Resumable; writes `runs/rq1/results/*.json` and `runs/rq1/run_log.txt`.
+2. `python rq1_analyze.py` writes `runs/rq1/rq1_summary.csv`, `rq1_setups.csv` and `rq1_stats.json`
+   (independence test, crowding test, bootstrap CIs, regressions).
+3. `python make_rq1_figures.py` writes `runs/rq1/figs/`.
+
+`rq1_per_pod_blocked.py <run_dir>` can also be run on its own to compare the network-wide blocked share
+with what the run's per-pod blocked shares predict.

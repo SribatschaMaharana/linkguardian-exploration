@@ -8,5 +8,6 @@ xargs -P "${2:-4}" -n 1 bash -c '
   out="$("$ROOT/.venv-lg/bin/python" -c "import json,sys;print(json.load(open(sys.argv[1]))[\"output_dir\"])" "$cfg")"
   start=$(date +%s)
   "$ROOT/.venv-lg/bin/python" main.py "$cfg" > "$out/stdout.txt" 2>&1
-  echo "$(basename "$cfg") exit=$? secs=$(( $(date +%s) - start ))"
+  status=$?
+  echo "$(basename "$cfg") exit=$status secs=$(( $(date +%s) - start ))"
 ' _ < "$1"
