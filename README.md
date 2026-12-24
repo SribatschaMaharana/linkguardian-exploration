@@ -35,3 +35,14 @@ Blocked share of the year at c = 50% across 24-261 pods and MTTF 10,000 / 5,000 
 
 `rq1_per_pod_blocked.py <run_dir>` can also be run on its own to compare the network-wide blocked share
 with what the run's per-pod blocked shares predict.
+
+## Shared faults (Reports 7-8)
+
+Same 24-pod traces as above, with some failures regrouped into bursts that hit several links at once.
+Needs the RQ1 traces and results from the previous section.
+
+1. `python rq1_per_pod_reanalysis.py` writes `runs/rq1/rq1_per_pod_stats.json` (blocked share of a single pod at each size).
+2. `python r7_run_bursts.py --jobs 5` makes the burst traces (`r7_inject_bursts.py`) and runs CorrOpt on each. Resumable.
+3. `python r7_analyze.py` writes `runs/r7/r7_summary.csv` and `runs/r7/r7_stats.json`.
+4. Figures: `make_report7_diagram.py` and `make_report7_figs.py`, then `make_report8_figs.py` and
+   `make_report8_burst_fig.py` (write to `Project Report 7/figs/` and `Project Report 8/figs/` next to this folder).
